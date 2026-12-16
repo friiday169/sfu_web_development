@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Задания — вариант 2</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Consolas, "Courier New", monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            color: #4fc3f7;
+            margin-bottom: 8px;
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0;
+        }
+
+        button {
+            padding: 10px 16px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            border: 1px solid #3c3c3c;
+            background: #2d2d2d;
+            color: #d4d4d4;
+            border-radius: 4px;
+            transition: background .15s;
+        }
+
+            button:hover {
+                background: #3a3a3a;
+            }
+
+            button.active {
+                background: #0e639c;
+                border-color: #4fc3f7;
+                color: #fff;
+            }
+
+            button.danger {
+                background: #5a1d1d;
+                border-color: #a33;
+            }
+
+                button.danger:hover {
+                    background: #7a2626;
+                }
+
+            button.exit {
+                background: #1d3a5a;
+                border-color: #3a7;
+            }
+
+                button.exit:hover {
+                    background: #264b73;
+                }
+
+        .task-panel {
+            background: #252526;
+            border: 1px solid #3c3c3c;
+            border-radius: 6px;
+            padding: 16px;
+            margin-top: 12px;
+            display: none;
+        }
+
+            .task-panel.visible {
+                display: block;
+            }
+
+            .task-panel h3 {
+                margin: 0 0 10px 0;
+                color: #4fc3f7;
+                font-size: 15px;
+            }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 8px 10px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border: 1px solid #3c3c3c;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+            input[type="text"]:focus {
+                outline: none;
+                border-color: #4fc3f7;
+            }
+
+        .output {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #1a1a1a;
+            border-left: 3px solid #4fc3f7;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            min-height: 40px;
+            font-size: 14px;
+            color: #e0e0e0;
+        }
+
+            .output.error {
+                border-left-color: #f14c4c;
+                color: #f48771;
+            }
+
+            .output.success {
+                border-left-color: #4ec9b0;
+                color: #b5e8d5;
+            }
+
+        .hint {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        #exitScreen {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 20px;
+            color: #4fc3f7;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainApp">
+        <h2>Меню заданий (вариант 2)</h2>
+        <p class="hint">Выберите задание — оно откроется отдельно. Кнопка «Очистить» убирает результат текущего задания.</p>
+
+        <div class="menu">
+            <button data-task="1" onclick="selectTask(1)">1 — Фибоначчи</button>
+            <button data-task="2" onclick="selectTask(2)">2 — Сумма между π-подобными</button>
+            <button data-task="3" onclick="selectTask(3)">3 — Удалить элементы с нечётными цифрами</button>
+            <button data-task="4" onclick="selectTask(4)">4 — Чередование регистра</button>
+            <button class="exit" onclick="exitProgram()">0 — Выход</button>
+        </div>
+
+        <!-- Панель Задания 1 -->
+        <div class="task-panel" id="panel1">
+            <h3>Задание 1: N-ый член последовательности Фибоначчи</h3>
+            <p class="hint">Введите натуральное число N.</p>
+            <input type="text" id="input1" placeholder="Например: 10" />
+            <div>
+                <button onclick="runTask1()">Выполнить</button>
+                <button class="danger" onclick="clearPanel(1)">Очистить</button>
+            </div>
+            <div class="output" id="output1"></div>
+        </div>
+
+        <!-- Панель Задания 2 -->
+        <div class="task-panel" id="panel2">
+            <h3>Задание 2 (часть А): сумма между первым и последним элементом, близким к π</h3>
+            <p class="hint">Введите действительные числа через пробел. Условие: |x − π| ≤ 10⁻⁵.</p>
+            <input type="text" id="input2" placeholder="Например: 3.14159 1.5 2.7 3.1416 4.2 3.1415926 5.0 3.14159 6.3" />
+            <div>
+                <button onclick="runTask2()">Выполнить</button>
+                <button class="danger" onclick="clearPanel(2)">Очистить</button>
+            </div>
+            <div class="output" id="output2"></div>
+        </div>
+
+        <!-- Панель Задания 3 -->
+        <div class="task-panel" id="panel3">
+            <h3>Задание 2 (часть Б): удалить элементы, у которых все цифры целой части нечётные</h3>
+            <p class="hint">Введите действительные числа через пробел. Используется метод filter.</p>
+            <input type="text" id="input3" placeholder="Например: 13.7 24.2 35.9 111.5 246.8 79.1 135.0 20.4 97.6" />
+            <div>
+                <button onclick="runTask3()">Выполнить</button>
+                <button class="danger" onclick="clearPanel(3)">Очистить</button>
+            </div>
+            <div class="output" id="output3"></div>
+        </div>
+
+        <!-- Панель Задания 4 -->
+        <div class="task-panel" id="panel4">
+            <h3>Задание 4: нечётные буквы — заглавными, чётные — строчными</h3>
+            <p class="hint">Введите слово (без пробелов).</p>
+            <input type="text" id="input4" placeholder="Например: программирование" />
+            <div>
+                <button onclick="runTask4()">Выполнить</button>
+                <button class="danger" onclick="clearPanel(4)">Очистить</button>
+            </div>
+            <div class="output" id="output4"></div>
+        </div>
+    </div>
+
+    <div id="exitScreen">Выход из программы. До свидания!</div>
+
+    <script>
+// ============================================================
+//  ЛОГИКА ЗАДАНИЙ
+// ============================================================
+
+// ---------- Задание 1 ----------
+function fibonacci(n) {
+  if (n <= 0) return 0;
+  if (n === 1 || n === 2) return 1;
+  let a = 1, b = 1, c;
+  for (let i = 3; i <= n; i++) { c = a + b; a = b; b = c; }
+  return b;
+}
+
+function runTask1() {
+  const out = document.getElementById('output1');
+  const val = document.getElementById('input1').value.trim();
+  const n = parseInt(val, 10);
+
+  if (val === '' || isNaN(n) || n <= 0) {
+    setOutput(out, 'Ошибка: введите натуральное число N (целое > 0).', 'error');
+    return;
+  }
+  setOutput(out, `N = ${n}\nF(N) = ${fibonacci(n)}`, 'success');
+}
+
+// ---------- Задание 2, часть А ----------
+function runTask2() {
+  const out = document.getElementById('output2');
+  const val = document.getElementById('input2').value.trim();
+  const arr = val.split(/\s+/).filter(s => s !== '').map(Number).filter(x => !isNaN(x));
+
+  if (arr.length < 2) {
+    setOutput(out, 'Ошибка: введите минимум 2 числа через пробел.', 'error');
+    return;
+  }
+
+  const PI = Math.PI, EPS = 1e-5;
+
+  let firstIdx = -1, lastIdx = -1;
+  for (let i = 0; i < arr.length; i++) {
+    if (Math.abs(arr[i] - PI) <= EPS) {
+      if (firstIdx === -1) firstIdx = i;
+      lastIdx = i;
+    }
+  }
+
+  if (firstIdx === -1 || lastIdx === -1 || firstIdx >= lastIdx) {
+    setOutput(out, 'Подходящих элементов недостаточно (нужно минимум 2, и первый должен идти раньше последнего).', 'error');
+    return;
+  }
+
+  let sum = 0;
+  for (let i = firstIdx + 1; i < lastIdx; i++) sum += arr[i];
+
+  setOutput(out,
+    `Массив: [${arr.join(', ')}]\n` +
+    `Первый подходящий индекс: ${firstIdx} (значение ${arr[firstIdx]})\n` +
+    `Последний подходящий индекс: ${lastIdx} (значение ${arr[lastIdx]})\n` +
+    `Сумма элементов между ними: ${sum}`,
+    'success'
+  );
+}
+
+// ---------- Задание 2, часть Б ----------
+function allDigitsOdd(num) {
+  const intPart = Math.trunc(Math.abs(num));
+  if (intPart === 0) return false;
+  const digits = String(intPart).split('');
+  return digits.every(d => ['1','3','5','7','9'].includes(d));
+}
+
+function runTask3() {
+  const out = document.getElementById('output3');
+  const val = document.getElementById('input3').value.trim();
+  const arr = val.split(/\s+/).filter(s => s !== '').map(Number).filter(x => !isNaN(x));
+
+  if (arr.length === 0) {
+    setOutput(out, 'Ошибка: введите хотя бы одно число.', 'error');
+    return;
+  }
+
+  const filtered = arr.filter(x => !allDigitsOdd(x));
+
+  setOutput(out,
+    `Исходный массив: [${arr.join(', ')}]\n` +
+    `Массив после удаления: [${filtered.join(', ')}]`,
+    'success'
+  );
+}
+
+// ---------- Задание 4 ----------
+function alternateCase(word) {
+  let result = '';
+  for (let i = 0; i < word.length; i++) {
+    result += (i % 2 === 0) ? word[i].toUpperCase() : word[i].toLowerCase();
+  }
+  return result;
+}
+
+function runTask4() {
+  const out = document.getElementById('output4');
+  const word = document.getElementById('input4').value.trim();
+
+  if (word.length === 0) {
+    setOutput(out, 'Ошибка: введите слово.', 'error');
+    return;
+  }
+
+  setOutput(out,
+    `Исходное слово: ${word}\n` +
+    `Результат: ${alternateCase(word)}`,
+    'success'
+  );
+}
+
+// ============================================================
+//  УПРАВЛЕНИЕ ИНТЕРФЕЙСОМ
+// ============================================================
+
+function setOutput(el, text, type) {
+  el.textContent = text;
+  el.className = 'output' + (type ? ' ' + type : '');
+}
+
+function selectTask(n) {
+  // Скрываем все панели
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('panel' + i).classList.remove('visible');
+  }
+  // Подсветка активной кнопки
+  document.querySelectorAll('.menu button[data-task]').forEach(b => {
+    b.classList.toggle('active', b.dataset.task === String(n));
+  });
+  // Показываем выбранную панель
+  const panel = document.getElementById('panel' + n);
+  panel.classList.add('visible');
+  // Фокус на поле ввода
+  const input = document.getElementById('input' + n);
+  if (input) input.focus();
+}
+
+function clearPanel(n) {
+  document.getElementById('input' + n).value = '';
+  const out = document.getElementById('output' + n);
+  out.textContent = '';
+  out.className = 'output';
+  document.getElementById('input' + n).focus();
+}
+
+function exitProgram() {
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('exitScreen').style.display = 'block';
+}
+    </script>
+</body>
+</html>

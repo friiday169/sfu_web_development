@@ -1,0 +1,74 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|\u042D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0440\u0435\u0448\u0435\u043D\u0438\u044F{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|\u042D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0440\u0435\u0448\u0435\u043D\u0438\u044F{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|solutionrelative:style.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|\u042D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0440\u0435\u0448\u0435\u043D\u0438\u044F{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|\u042D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0440\u0435\u0448\u0435\u043D\u0438\u044F{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|solutionrelative:index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|\u042D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0440\u0435\u0448\u0435\u043D\u0438\u044F{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\script.js||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|\u042D\u043B\u0435\u043C\u0435\u043D\u0442\u044B \u0440\u0435\u0448\u0435\u043D\u0438\u044F{9DFEB980-0805-40DC-9D19-F2105CF0EF55}|solutionrelative:script.js||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "script.js",
+              "DocumentMoniker": "C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\script.js",
+              "RelativeDocumentMoniker": "script.js",
+              "ToolTip": "C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\script.js",
+              "RelativeToolTip": "script.js",
+              "ViewState": "AgIAAK8BAAAAAAAAAAAAAE4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-10T15:07:43.998Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "style.css",
+              "DocumentMoniker": "C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\style.css",
+              "RelativeDocumentMoniker": "style.css",
+              "ToolTip": "C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\style.css",
+              "RelativeToolTip": "style.css",
+              "ViewState": "AgIAAFEBAAAAAAAAAAAAADgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-12-10T15:07:29.21Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\index.html",
+              "RelativeDocumentMoniker": "index.html",
+              "ToolTip": "C:\\\u0443\u0447\u0451\u0431\u0430\\2 \u043A\u0443\u0440\u0441\\Web-\u0440\u0430\u0437\u0440\u0430\u0431\u043E\u0442\u043A\u0430\\sfu\\Labs\\Lab3\\practic3\\index.html",
+              "RelativeToolTip": "index.html",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAK8AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-12-10T15:07:14.543Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Проект — Задания 1–3</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Consolas, "Courier New", monospace;
+    background: #1e1e1e; color: #d4d4d4;
+    padding: 24px; max-width: 1000px; margin: 0 auto;
+  }
+  h2 { color: #4fc3f7; margin-bottom: 8px; }
+  .menu { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  button, a.btn {
+    padding: 10px 16px; font-family: inherit; font-size: 14px;
+    cursor: pointer; border: 1px solid #3c3c3c; background: #2d2d2d;
+    color: #d4d4d4; border-radius: 4px; transition: background .15s;
+    text-decoration: none; display: inline-block;
+  }
+  button:hover, a.btn:hover { background: #3a3a3a; }
+  button.active, a.btn.active { background: #0e639c; border-color: #4fc3f7; color: #fff; }
+  button.danger { background: #5a1d1d; border-color: #a33; }
+  button.danger:hover { background: #7a2626; }
+  button.exit { background: #1d3a5a; border-color: #3a7; }
+  button.exit:hover { background: #264b73; }
+
+  .task-panel {
+    background: #252526; border: 1px solid #3c3c3c;
+    border-radius: 6px; padding: 16px; margin-top: 12px; display: none;
+  }
+  .task-panel.visible { display: block; }
+  .task-panel h3 { margin: 0 0 10px 0; color: #4fc3f7; font-size: 15px; }
+  .hint { font-size: 12px; color: #888; margin-bottom: 8px; }
+
+  select {
+    padding: 8px 10px; font-family: inherit; font-size: 14px;
+    background: #1e1e1e; color: #d4d4d4;
+    border: 1px solid #3c3c3c; border-radius: 4px;
+  }
+  select:focus { outline: none; border-color: #4fc3f7; }
+
+  .output {
+    margin-top: 10px; padding: 10px 12px; background: #1a1a1a;
+    border-left: 3px solid #4fc3f7; border-radius: 4px;
+    white-space: pre-wrap; min-height: 40px; font-size: 14px;
+  }
+  .output.error { border-left-color: #f14c4c; color: #f48771; }
+  .output.success { border-left-color: #4ec9b0; color: #b5e8d5; }
+
+  table.mul { border-collapse: collapse; margin-top: 8px; }
+  table.mul td {
+    border: 1px solid #3c3c3c; padding: 6px 10px; text-align: center;
+    min-width: 42px; font-size: 13px;
+  }
+  table.mul td.head { background: #0e639c; color: #fff; font-weight: bold; }
+  table.mul td.corner { background: #333; }
+
+  table.cal { border-collapse: collapse; margin-top: 8px; }
+  table.cal th, table.cal td {
+    border: 1px solid #3c3c3c; padding: 8px 12px;
+    text-align: center; min-width: 46px;
+  }
+  table.cal th { background: #0e639c; color: #fff; }
+  table.cal td.weekend { color: #f48771; font-weight: bold; }
+  table.cal td.holiday { background: #5a1d1d; color: #ff9e9e; font-weight: bold; }
+  table.cal td.today { outline: 2px solid #4fc3f7; background: #1d3a5a; }
+  table.cal td.empty { background: #1a1a1a; }
+
+  .cal-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  #exitScreen {
+    display: none; text-align: center; padding: 60px 20px;
+    font-size: 20px; color: #4fc3f7;
+  }
+</style>
+</head>
+<body>
+
+<div id="mainApp">
+  <h2>Меню заданий</h2>
+  <p class="hint">Выберите задание — оно откроется отдельно. Кнопка «Очистить» убирает результат.</p>
+
+  <div class="menu">
+    <button data-task="1" onclick="selectTask(1)">1 — Таблица умножения</button>
+    <button data-task="2" onclick="selectTask(2)">2 — Календарь на месяц</button>
+    <a class="btn" data-task="3" href="register.php">3 — Регистрация (PHP)</a>
+    <button class="exit" onclick="exitProgram()">0 — Выход</button>
+  </div>
+
+  <!-- Панель Задания 1 -->
+  <div class="task-panel" id="panel1">
+    <h3>Задание 1: таблица умножения чисел от 0 до 10</h3>
+    <div>
+      <button onclick="runTask1()">Выполнить</button>
+      <button class="danger" onclick="clearPanel(1)">Очистить</button>
+    </div>
+    <div class="output" id="output1"></div>
+  </div>
+
+  <!-- Панель Задания 2 -->
+  <div class="task-panel" id="panel2">
+    <h3>Задание 2: календарь на месяц (выходные и праздники выделены)</h3>
+    <p class="hint">Год по умолчанию — текущий (2026). Доступны годы с 1900 по 2050. Если месяц не выбран — берётся текущий.</p>
+    <div class="cal-controls">
+      <select id="calMonth">
+        <option value="">— текущий месяц —</option>
+      </select>
+      <select id="calYear"></select>
+      <button onclick="runTask2()">Выполнить</button>
+      <button class="danger" onclick="clearPanel(2)">Очистить</button>
+    </div>
+    <div class="output" id="output2"></div>
+  </div>
+</div>
+
+<div id="exitScreen">Выход из программы. До свидания!</div>
+
+<script>
+// ============================================================
+//  ЗАДАНИЕ 1 — таблица умножения 0..10
+// ============================================================
+function runTask1() {
+  const out = document.getElementById('output1');
+  let html = '<table class="mul">';
+  html += '<tr><td class="corner">×</td>';
+  for (let j = 0; j <= 10; j++) html += `<td class="head">${j}</td>`;
+  html += '</tr>';
+
+  for (let i = 0; i <= 10; i++) {
+    html += `<tr><td class="head">${i}</td>`;
+    for (let j = 0; j <= 10; j++) html += `<td>${i * j}</td>`;
+    html += '</tr>';
+  }
+  html += '</table>';
+
+  out.className = 'output success';
+  out.innerHTML = html;
+}
+
+// ============================================================
+//  ЗАДАНИЕ 2 — календарь на месяц
+// ============================================================
+const MONTH_NAMES = [
+  'Январь','Февраль','Март','Апрель','Май','Июнь',
+  'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'
+];
+
+const HOLIDAYS = {
+  '0-1':1,'0-2':1,'0-3':1,'0-4':1,'0-5':1,'0-6':1,'0-7':1,'0-8':1,
+  '1-23':1,
+  '2-8':1,
+  '4-1':1,
+  '4-9':1,
+  '5-12':1,
+  '10-4':1
+};
+
+function isHoliday(month, day) {
+  return !!HOLIDAYS[`${month}-${day}`];
+}
+
+function renderCalendar(year, month) {
+  const now = new Date();
+  if (year === undefined || year === null) year = now.getFullYear();
+  if (month === undefined || month === null) month = now.getMonth();
+
+  const firstDay = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  let startWeekday = (firstDay.getDay() + 6) % 7; // 0=Пн ... 6=Вс
+
+  const today = new Date();
+  const isCurrentMonth = (today.getFullYear() === year && today.getMonth() === month);
+
+  let html = `<div style="margin-bottom:6px;font-size:15px;color:#4fc3f7;">
+    ${MONTH_NAMES[month]} ${year}</div>`;
+  html += '<table class="cal"><tr>' +
+          '<th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th><th>Сб</th><th>Вс</th></tr><tr>';
+
+  for (let i = 0; i < startWeekday; i++) html += '<td class="empty"></td>';
+
+  let cellCount = startWeekday;
+  for (let day = 1; day <= daysInMonth; day++) {
+    const weekday = (startWeekday + day - 1) % 7;
+    const isWeekend = (weekday === 5 || weekday === 6);
+    const holiday = isHoliday(month, day);
+    const todayFlag = isCurrentMonth && today.getDate() === day;
+
+    let cls = [];
+    if (isWeekend) cls.push('weekend');
+    if (holiday) cls.push('holiday');
+    if (todayFlag) cls.push('today');
+
+    html += `<td class="${cls.join(' ')}">${day}</td>`;
+    cellCount++;
+    if (cellCount % 7 === 0 && day !== daysInMonth) html += '</tr><tr>';
+  }
+
+  while (cellCount % 7 !== 0) {
+    html += '<td class="empty"></td>';
+    cellCount++;
+  }
+
+  html += '</tr></table>';
+  html += '<div style="margin-top:8px;font-size:12px;color:#888;">' +
+          'Красный текст — выходные (Сб/Вс). Тёмно-красная ячейка — праздник. Рамка — сегодня.</div>';
+
+  return html;
+}
+
+function runTask2() {
+  const out = document.getElementById('output2');
+  const monthSel = document.getElementById('calMonth').value;
+  const yearSel = document.getElementById('calYear').value;
+
+  let year = yearSel === '' ? undefined : parseInt(yearSel, 10);
+  let month = monthSel === '' ? undefined : parseInt(monthSel, 10);
+
+  out.className = 'output success';
+  out.innerHTML = renderCalendar(year, month);
+}
+
+// ============================================================
+//  УПРАВЛЕНИЕ ИНТЕРФЕЙСОМ
+// ============================================================
+function selectTask(n) {
+  for (let i = 1; i <= 2; i++) {
+    document.getElementById('panel' + i).classList.remove('visible');
+  }
+  document.querySelectorAll('.menu [data-task]').forEach(b => {
+    b.classList.toggle('active', b.dataset.task === String(n));
+  });
+  if (n === 3) return;
+  document.getElementById('panel' + n).classList.add('visible');
+}
+
+function clearPanel(n) {
+  const out = document.getElementById('output' + n);
+  out.textContent = '';
+  out.className = 'output';
+  if (n === 2) {
+    document.getElementById('calMonth').value = '';
+    // Возвращаем год по умолчанию — текущий
+    document.getElementById('calYear').value = String(new Date().getFullYear());
+  }
+}
+
+function exitProgram() {
+  document.getElementById('mainApp').style.display = 'none';
+  document.getElementById('exitScreen').style.display = 'block';
+}
+
+// Заполняем списки месяцев и годов
+(function initSelects() {
+  // Месяцы
+  const monthSel = document.getElementById('calMonth');
+  MONTH_NAMES.forEach((name, idx) => {
+    const opt = document.createElement('option');
+    opt.value = idx;
+    opt.textContent = name;
+    monthSel.appendChild(opt);
+  });
+
+  // Годы: 1900 … 2050, по умолчанию — текущий (2026)
+  const yearSel = document.getElementById('calYear');
+  const currentYear = new Date().getFullYear();
+
+  for (let y = 1900; y <= 2050; y++) {
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = y;
+    yearSel.appendChild(opt);
+  }
+
+  // Устанавливаем текущий год по умолчанию
+  if (currentYear >= 1900 && currentYear <= 2050) {
+    yearSel.value = String(currentYear);
+  } else {
+    yearSel.value = '2026';
+  }
+})();
+</script>
+</body>
+</html>

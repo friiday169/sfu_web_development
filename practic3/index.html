@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа — Fashion Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="page">
+        <h1>Оформление заказа</h1>
+        <p class="subtitle">Выберите товар, затем заполните доставку и оплату</p>
+
+        <form id="orderForm" novalidate>
+
+            <!-- ================= 1. ВЫБОР ТОВАРА ================= -->
+            <fieldset>
+                <legend>1. Выбор товара</legend>
+
+                <div class="field">
+                    <label for="category">Категория одежды</label>
+                    <select id="category" name="category" required>
+                        <option value="">— выберите категорию —</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="model">Модель</label>
+                    <select id="model" name="model" required disabled>
+                        <option value="">— сначала выберите категорию —</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="size">Размер</label>
+                    <select id="size" name="size" required disabled>
+                        <option value="">— сначала выберите модель —</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="field grow">
+                        <label for="quantity">Количество</label>
+                        <input type="number" id="quantity" name="quantity"
+                               min="1" value="1" placeholder="Количество" disabled>
+                        <small id="stockHint" class="hint"></small>
+                    </div>
+                    <div class="field">
+                        <span class="label-like">Цена за шт.</span>
+                        <output id="unitPrice" class="price-out">—</output>
+                    </div>
+                </div>
+
+                <button type="button" id="addBtn" class="add-btn" disabled>
+                    + Добавить в корзину
+                </button>
+            </fieldset>
+
+            <!-- ================= 2. КОРЗИНА ================= -->
+            <fieldset>
+                <legend>2. Корзина</legend>
+
+                <div id="cartEmpty" class="cart-empty">Корзина пока пуста</div>
+
+                <div id="cartWrap" class="cart-wrap" hidden>
+                    <div class="cart-head">
+                        <span>Товар</span>
+                        <span>Размер</span>
+                        <span>Кол-во</span>
+                        <span>Сумма</span>
+                        <span></span>
+                    </div>
+                    <div id="cartList"></div>
+                    <div class="cart-total">
+                        Итого: <span id="cartTotal">0 ₽</span>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ================= 3. ДОСТАВКА ================= -->
+            <fieldset>
+                <legend>3. Доставка</legend>
+
+                <div class="field">
+                    <label for="city">Город доставки</label>
+                    <select id="city" name="city" required>
+                        <option value="">— выберите город —</option>
+                    </select>
+                    <small id="cityHint" class="hint"></small>
+                </div>
+
+                <div class="field">
+                    <label for="address">Адрес</label>
+                    <input type="text" id="address" name="address"
+                           placeholder="Улица, дом, квартира" required>
+                </div>
+
+                <div class="row">
+                    <div class="field grow">
+                        <label for="date">Дата доставки</label>
+                        <input type="date" id="date" name="date" required>
+                        <small id="dateHint" class="hint"></small>
+                    </div>
+
+                    <div class="field grow">
+                        <label for="time">Время доставки</label>
+                        <select id="time" name="time" disabled required>
+                            <option value="">— сначала выберите дату —</option>
+                        </select>
+                        <small id="timeHint" class="hint"></small>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ================= 4. КОНТАКТЫ ================= -->
+            <fieldset>
+                <legend>4. Контактные данные</legend>
+
+                <div class="field">
+                    <label for="fullname">Имя и фамилия</label>
+                    <input type="text" id="fullname" name="fullname"
+                           placeholder="Имя и фамилия" required>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone"
+                           placeholder="+7 (___) ___-__-__" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email"
+                           placeholder="example@mail.ru" required>
+                </div>
+            </fieldset>
+
+            <!-- ================= 5. ОПЛАТА ================= -->
+            <fieldset>
+                <legend>5. Оплата</legend>
+
+                <div class="field">
+                    <span class="label-like">Способ оплаты</span>
+                    <div class="radio-group">
+                        <label class="inline"><input type="radio" name="payment" value="card" checked> Картой онлайн</label>
+                        <label class="inline"><input type="radio" name="payment" value="sbp"> СБП</label>
+                        <label class="inline"><input type="radio" name="payment" value="cash"> При получении</label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="comment">Комментарий</label>
+                    <textarea id="comment" name="comment" rows="2"
+                              placeholder="Комментарий (необязательно)"></textarea>
+                </div>
+
+                <div class="pay-total">
+                    <span>К оплате:</span>
+                    <strong id="payTotal">0 ₽</strong>
+                </div>
+
+                <div class="field checkbox-field">
+                    <input type="checkbox" id="agree" name="agree" required>
+                    <label for="agree">Согласен с правилами магазина</label>
+                </div>
+            </fieldset>
+
+            <button type="submit" class="submit-btn">Оформить заказ</button>
+            <p id="formMessage" class="message" role="status"></p>
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

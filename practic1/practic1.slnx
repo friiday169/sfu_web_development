@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path="index.html" />
+  </Folder>
+  <Folder Name="/Элементы решения/fonts/">
+    <File Path="fonts/Roboto-Regular.ttf" />
+    <File Path="normalize.css" />
+  </Folder>
+</Solution>

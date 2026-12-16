@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор Citizen LC-110N</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator">
+        <div class="header">
+            <span class="brand">CITIZEN</span>
+            <div class="model-info">
+                <span class="model">LC-110N</span>
+                <span class="subtext">AUTO POWER OFF</span>
+            </div>
+        </div>
+
+        <div class="screen">
+            <div class="indicator" id="indicator"></div>
+            <input type="text" id="display" value="0" readonly>
+        </div>
+
+        <div class="buttons">
+            <!-- Верхний ряд (служебные) -->
+            <button class="btn red" id="btn-c">C/CE</button>
+            <button class="btn dark" id="btn-back">←</button>
+            <button class="btn dark" id="btn-sign">±</button>
+            <button class="btn dark" id="btn-off">OFF</button>
+
+            <!-- Второй ряд -->
+            <button class="btn dark" id="btn-mrc">MRC</button>
+            <button class="btn dark" id="btn-mm">M−</button>
+            <button class="btn dark" id="btn-mp">M+</button>
+            <button class="btn dark" id="btn-sqrt">√</button>
+
+            <!-- Основная сетка (цифры и операции) -->
+            <button class="btn light" data-num="7">7</button>
+            <button class="btn light" data-num="8">8</button>
+            <button class="btn light" data-num="9">9</button>
+            <button class="btn dark" id="btn-percent">%</button>
+
+            <button class="btn light" data-num="4">4</button>
+            <button class="btn light" data-num="5">5</button>
+            <button class="btn light" data-num="6">6</button>
+            <button class="btn dark" data-op="/">÷</button>
+
+            <button class="btn light" data-num="1">1</button>
+            <button class="btn light" data-num="2">2</button>
+            <button class="btn light" data-num="3">3</button>
+            <button class="btn dark" data-op="*">×</button>
+
+            <!-- Нижняя часть с высокой кнопкой + -->
+            <div class="bottom-grid">
+                <div class="left-keys">
+                    <button class="btn light" data-num="0">0</button>
+                    <button class="btn light" data-num=".">.</button>
+                    <button class="btn dark" id="btn-inv">1/x</button>
+                    <button class="btn dark" data-op="-">−</button>
+                    <button class="btn dark equal-btn" id="btn-equal">=</button>
+                </div>
+                <button class="btn dark plus-btn" data-op="+">+</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
