@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Вариант 2 — Ёлка и Песочные часы</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #16213e;
+    color: #dbe7ff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 30px;
+  }
+
+  h2 {
+    font-size: 16px;
+    color: #8fb0e8;
+    margin: 0;
+  }
+
+  /* ============ ЗАДАНИЕ 1: ЁЛКА ============ */
+  .scene {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(#10233f 0%, #16365e 55%, #e8f1ff 55%, #ffffff 100%);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .snow-ground {
+    position: absolute;
+    left: -10%;
+    bottom: -50px;
+    width: 120%;
+    height: 140px;
+    background: #ffffff;
+    border-radius: 50%;
+  }
+
+  .trunk {
+    position: absolute;
+    left: 50%;
+    bottom: 60px;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 70px;
+    background: #6b3f1d;
+    border-radius: 4px;
+  }
+
+  .tier {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0a7a2f;
+    clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+  }
+  .tier-1 { width: 140px; height: 100px; bottom: 240px; }
+  .tier-2 { width: 200px; height: 120px; bottom: 180px; }
+  .tier-3 { width: 260px; height: 140px; bottom: 110px; }
+  .tier-4 { width: 320px; height: 150px; bottom: 40px; }
+
+  .star {
+    position: absolute;
+    left: 50%;
+    bottom: 335px;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    background: #ffcc33;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%,
+                       79% 91%, 50% 70%, 21% 91%, 32% 57%,
+                       2% 35%, 39% 35%);
+  }
+
+  .ornament {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+  }
+
+  /* ============ ЗАДАНИЕ 2: ПЕСОЧНЫЕ ЧАСЫ ============ */
+  .hourglass {
+    position: relative;
+    width: 200px;
+    height: 320px;
+  }
+
+  .bulb-top,
+  .bulb-bottom {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 130px;
+    background: rgba(180, 220, 255, 0.12);
+    border: 3px solid #a8d4ff;
+    overflow: hidden;
+  }
+  .bulb-top {
+    top: 0;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  }
+  .bulb-bottom {
+    bottom: 0;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+
+  .neck {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    height: 70px;
+    background: rgba(180, 220, 255, 0.12);
+    border-left: 3px solid #a8d4ff;
+    border-right: 3px solid #a8d4ff;
+    z-index: 2;
+  }
+
+  .frame {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 16px;
+    background: #8b5a2b;
+    border-radius: 5px;
+    z-index: 3;
+  }
+  .frame-top    { top: -16px; }
+  .frame-bottom { bottom: -16px; }
+
+  .sand-top {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 100%;
+    background: #e8b24c;
+    clip-path: polygon(0% 100%, 100% 100%, 50% 0%);
+    transform-origin: bottom center;
+    animation: sandTop 5s linear infinite;
+  }
+  @keyframes sandTop {
+    0%   { transform: scaleY(1); }
+    95%  { transform: scaleY(0); }
+    100% { transform: scaleY(0); }
+  }
+
+  .sand-bottom {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 100%;
+    background: #e8b24c;
+    clip-path: polygon(0% 100%, 100% 100%, 50% 0%);
+    transform-origin: bottom center;
+    transform: scaleY(0);
+    animation: sandBottom 5s linear infinite;
+  }
+  @keyframes sandBottom {
+    0%   { transform: scaleY(0); }
+    95%  { transform: scaleY(1); }
+    100% { transform: scaleY(1); }
+  }
+
+  .stream {
+    position: absolute;
+    left: 50%;
+    top: 130px;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 190px;
+    background: linear-gradient(180deg, #e8b24c 0%, #e8b24c 70%, rgba(232,178,76,0) 100%);
+    animation: stream 5s linear infinite;
+  }
+  @keyframes stream {
+    0%, 5%    { opacity: 0; }
+    10%, 90%  { opacity: 1; }
+    95%, 100% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<h2>Задание 1 — Новогодняя ёлка</h2>
+<div class="scene">
+  <div class="snow-ground"></div>
+  <div class="trunk"></div>
+  <div class="tier tier-4"></div>
+  <div class="tier tier-3"></div>
+  <div class="tier tier-2"></div>
+  <div class="tier tier-1"></div>
+  <div class="star"></div>
+
+  <div class="ornament" style="left:190px; top:130px; background:#ff4d6d;"></div>
+  <div class="ornament" style="left:145px; top:180px; background:#ffd23f;"></div>
+  <div class="ornament" style="left:250px; top:175px; background:#4dd2ff;"></div>
+  <div class="ornament" style="left:115px; top:230px; background:#ff9f1c;"></div>
+  <div class="ornament" style="left:275px; top:225px; background:#b06bff;"></div>
+  <div class="ornament" style="left:165px; top:270px; background:#4dff88;"></div>
+  <div class="ornament" style="left:240px; top:265px; background:#ff5ea8;"></div>
+  <div class="ornament" style="left:130px; top:320px; background:#ffe066;"></div>
+  <div class="ornament" style="left:260px; top:315px; background:#4dd2ff;"></div>
+</div>
+
+<h2>Задание 2 — Песочные часы</h2>
+<div class="hourglass">
+  <div class="frame frame-top"></div>
+  <div class="frame frame-bottom"></div>
+
+  <div class="bulb-top">
+    <div class="sand-top"></div>
+  </div>
+
+  <div class="neck"></div>
+  <div class="stream"></div>
+
+  <div class="bulb-bottom">
+    <div class="sand-bottom"></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,794 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Лаб. 22 — id=2</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #fff;
+            font-family: Arial, sans-serif;
+            padding: 20px 0 40px 190px; 
+        }
+
+        .controls {
+            width: 1200px;
+            margin: 0 0 20px 0; 
+            display: flex;
+            gap: 20px;
+        }
+
+            .controls button {
+                line-height: 36px;
+                padding: 0 21px;
+                background: #1FEFA1;
+                color: #C526E8;
+                border: none;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+                .controls button.active {
+                    background: #f00;
+                    color: #fff;
+                }
+
+        .canvas-wrap {
+            width: 1200px;
+            margin: 0;
+            position: relative;
+        }
+
+        .grid-toggle {
+            position: absolute;
+            top: 13px;
+            left: -125px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            font: 16px Times New Roman, sans-serif;
+            color: #000;
+            white-space: nowrap;
+        }
+
+            .grid-toggle input {
+                width: 14px; 
+                height: 14px;
+                cursor: pointer;
+            }
+
+        .canvas {
+            background: #000;
+            display: grid;
+            position: relative;
+        }
+
+            .canvas.mode-1200 {
+                width: 1200px;
+                height: 900px;
+                grid-template-columns: repeat(48, 25px);
+                grid-template-rows: repeat(36, 25px);
+            }
+
+            .canvas.mode-768 {
+                width: 768px;
+                height: 900px;
+                grid-template-columns: repeat(12, 64px);
+                grid-template-rows: repeat(9, 100px);
+            }
+
+            .canvas.mode-320 {
+                width: 320px;
+                height: 1600px;
+                grid-template-columns: repeat(12, 26.6667px);
+                grid-template-rows: repeat(16, 100px);
+            }
+
+        .block {
+            border: 15px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font: 16px Times New Roman, sans-serif;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .canvas.mode-320 .block {
+            font-size: 11px;
+        }
+
+        .canvas.mode-768 .block {
+            font-size: 13px;
+        }
+
+        .canvas.mode-1200 .b10,
+        .canvas.mode-1200 .b11,
+        .canvas.mode-1200 .b12,
+        .canvas.mode-1200 .b20,
+        .canvas.mode-1200 .b21,
+        .canvas.mode-1200 .b22,
+        .canvas.mode-1200 .b30,
+        .canvas.mode-1200 .b31,
+        .canvas.mode-1200 .b32,
+        .canvas.mode-1200 .b33,
+        .canvas.mode-1200 .b34,
+        .canvas.mode-1200 .b35,
+        .canvas.mode-1200 .b36,
+        .canvas.mode-1200 .b37,
+        .canvas.mode-1200 .b38,
+        .canvas.mode-1200 .b39,
+        .canvas.mode-1200 .b40,
+        .canvas.mode-1200 .b50,
+        .canvas.mode-1200 .b51,
+        .canvas.mode-1200 .b52,
+        .canvas.mode-1200 .b60,
+        .canvas.mode-1200 .b61,
+        .canvas.mode-1200 .b62,
+        .canvas.mode-1200 .b63,
+        .canvas.mode-1200 .b64,
+        .canvas.mode-1200 .b65 {
+            display: flex;
+        }
+
+        .canvas.mode-1200 .b10 {
+            grid-column: 1 / span 12;
+            grid-row: 1 / span 4;
+            background: #CD5C5C;
+        }
+
+        .canvas.mode-1200 .b11 {
+            grid-column: 13 / span 12;
+            grid-row: 1 / span 4;
+            background: #DC143C;
+        }
+
+        .canvas.mode-1200 .b12 {
+            grid-column: 25 / span 24;
+            grid-row: 1 / span 4;
+            background: #8B0000;
+        }
+
+        .canvas.mode-1200 .b20 {
+            grid-column: 1 / span 16;
+            grid-row: 5 / span 4;
+            background: #FFC0CB;
+        }
+
+        .canvas.mode-1200 .b21 {
+            grid-column: 17 / span 32;
+            grid-row: 5 / span 4;
+            background: #FF69B4;
+        }
+
+        .canvas.mode-1200 .b22 {
+            grid-column: 1 / span 48;
+            grid-row: 9 / span 4;
+            background: #C71585;
+        }
+
+        .canvas.mode-1200 .b30 {
+            grid-column: 1 / span 12;
+            grid-row: 13 / span 4;
+            background: #ADFF2F;
+        }
+
+        .canvas.mode-1200 .b31 {
+            grid-column: 1 / span 12;
+            grid-row: 17 / span 4;
+            background: #00FF00;
+        }
+
+        .canvas.mode-1200 .b32 {
+            grid-column: 1 / span 12;
+            grid-row: 21 / span 4;
+            background: #32CD32;
+        }
+
+        .canvas.mode-1200 .b33 {
+            grid-column: 13 / span 9;
+            grid-row: 13 / span 4;
+            background: #00FA9A;
+        }
+
+        .canvas.mode-1200 .b34 {
+            grid-column: 13 / span 9;
+            grid-row: 17 / span 8;
+            background: #2E8B57;
+        }
+
+        .canvas.mode-1200 .b35 {
+            grid-column: 22 / span 9;
+            grid-row: 13 / span 8;
+            background: #006400;
+        }
+
+        .canvas.mode-1200 .b36 {
+            grid-column: 22 / span 9;
+            grid-row: 21 / span 4;
+            background: #9ACD32;
+        }
+
+        .canvas.mode-1200 .b37 {
+            grid-column: 31 / span 9;
+            grid-row: 13 / span 4;
+            background: #808000;
+        }
+
+        .canvas.mode-1200 .b38 {
+            grid-column: 31 / span 9;
+            grid-row: 17 / span 8;
+            background: #66CDAA;
+        }
+
+        .canvas.mode-1200 .b39 {
+            grid-column: 40 / span 9;
+            grid-row: 13 / span 8;
+            background: #556B2F;
+        }
+
+        .canvas.mode-1200 .b40 {
+            grid-column: 40 / span 9;
+            grid-row: 21 / span 4;
+            background: #008080;
+        }
+
+        .canvas.mode-1200 .b50 {
+            grid-column: 5 / span 4;
+            grid-row: 25 / span 4;
+            background: #FFA07A;
+        }
+
+        .canvas.mode-1200 .b51 {
+            grid-column: 17 / span 4;
+            grid-row: 25 / span 4;
+            background: #FF4500;
+        }
+
+        .canvas.mode-1200 .b52 {
+            grid-column: 29 / span 16;
+            grid-row: 25 / span 4;
+            background: #FFA500;
+        }
+
+        .canvas.mode-1200 .b62 {
+            grid-column: 1 / span 12;
+            grid-row: 29 / span 4;
+            background: #D2691E;
+        }
+
+        .canvas.mode-1200 .b63 {
+            grid-column: 13 / span 12;
+            grid-row: 29 / span 4;
+            background: #8B4513;
+        }
+
+        .canvas.mode-1200 .b64 {
+            grid-column: 1 / span 12;
+            grid-row: 33 / span 4;
+            background: #A52A2A;
+        }
+
+        .canvas.mode-1200 .b65 {
+            grid-column: 13 / span 12;
+            grid-row: 33 / span 4;
+            background: #800000;
+        }
+
+        .canvas.mode-1200 .b60 {
+            grid-column: 25 / span 12;
+            grid-row: 29 / span 8;
+            background: #BC8F8F;
+        }
+
+        .canvas.mode-1200 .b61 {
+            grid-column: 37 / span 12;
+            grid-row: 29 / span 8;
+            background: #F4A460;
+        }
+
+        .canvas.mode-768 .b10,
+        .canvas.mode-768 .b12,
+        .canvas.mode-768 .b20,
+        .canvas.mode-768 .b21,
+        .canvas.mode-768 .b22,
+        .canvas.mode-768 .b30,
+        .canvas.mode-768 .b31,
+        .canvas.mode-768 .b32,
+        .canvas.mode-768 .b33,
+        .canvas.mode-768 .b34,
+        .canvas.mode-768 .b35,
+        .canvas.mode-768 .b36,
+        .canvas.mode-768 .b37,
+        .canvas.mode-768 .b38,
+        .canvas.mode-768 .b39,
+        .canvas.mode-768 .b40,
+        .canvas.mode-768 .b50,
+        .canvas.mode-768 .b51,
+        .canvas.mode-768 .b52,
+        .canvas.mode-768 .b60,
+        .canvas.mode-768 .b61,
+        .canvas.mode-768 .b62,
+        .canvas.mode-768 .b63,
+        .canvas.mode-768 .b64,
+        .canvas.mode-768 .b65 {
+            display: flex;
+        }
+
+        .canvas.mode-768 .b11 {
+            display: none;
+        }
+
+        .canvas.mode-768 .b10 {
+            grid-column: 1 / span 6;
+            grid-row: 1 / span 1;
+            background: #CD5C5C;
+        }
+
+        .canvas.mode-768 .b12 {
+            grid-column: 7 / span 6;
+            grid-row: 1 / span 1;
+            background: #8B0000;
+        }
+
+        .canvas.mode-768 .b20 {
+            grid-column: 1 / span 6;
+            grid-row: 2 / span 1;
+            background: #FFC0CB;
+        }
+
+        .canvas.mode-768 .b21 {
+            grid-column: 1 / span 6;
+            grid-row: 3 / span 1;
+            background: #FF69B4;
+        }
+
+        .canvas.mode-768 .b22 {
+            grid-column: 7 / span 6;
+            grid-row: 2 / span 2;
+            background: #C71585;
+        }
+
+        .canvas.mode-768 .b30 {
+            grid-column: 1 / span 4;
+            grid-row: 4 / span 1;
+            background: #ADFF2F;
+        }
+
+        .canvas.mode-768 .b31 {
+            grid-column: 5 / span 4;
+            grid-row: 4 / span 1;
+            background: #00FF00;
+        }
+
+        .canvas.mode-768 .b32 {
+            grid-column: 9 / span 4;
+            grid-row: 4 / span 1;
+            background: #32CD32;
+        }
+
+        .canvas.mode-768 .b33 {
+            grid-column: 1 / span 3;
+            grid-row: 5 / span 1;
+            background: #00FA9A;
+        }
+
+        .canvas.mode-768 .b35 {
+            grid-column: 4 / span 3;
+            grid-row: 5 / span 1;
+            background: #006400;
+        }
+
+        .canvas.mode-768 .b37 {
+            grid-column: 7 / span 3;
+            grid-row: 5 / span 1;
+            background: #808000;
+        }
+
+        .canvas.mode-768 .b39 {
+            grid-column: 10 / span 3;
+            grid-row: 5 / span 1;
+            background: #556B2F;
+        }
+
+        .canvas.mode-768 .b34 {
+            grid-column: 1 / span 3;
+            grid-row: 6 / span 1;
+            background: #2E8B57;
+        }
+
+        .canvas.mode-768 .b36 {
+            grid-column: 4 / span 3;
+            grid-row: 6 / span 1;
+            background: #9ACD32;
+        }
+
+        .canvas.mode-768 .b38 {
+            grid-column: 7 / span 3;
+            grid-row: 6 / span 1;
+            background: #66CDAA;
+        }
+
+        .canvas.mode-768 .b40 {
+            grid-column: 10 / span 3;
+            grid-row: 6 / span 1;
+            background: #008080;
+        }
+
+        .canvas.mode-768 .b50 {
+            grid-column: 2 / span 2;
+            grid-row: 7 / span 1;
+            background: #FFA07A;
+        }
+
+        .canvas.mode-768 .b51 {
+            grid-column: 5 / span 2;
+            grid-row: 7 / span 1;
+            background: #FF4500;
+        }
+
+        .canvas.mode-768 .b52 {
+            grid-column: 8 / span 4;
+            grid-row: 7 / span 1;
+            background: #FFA500;
+        }
+
+        .canvas.mode-768 .b60 {
+            grid-column: 1 / span 2;
+            grid-row: 8 / span 2;
+            background: #D2691E;
+        }
+
+        .canvas.mode-768 .b61 {
+            grid-column: 3 / span 2;
+            grid-row: 8 / span 2;
+            background: #8B4513;
+        }
+
+        .canvas.mode-768 .b64 {
+            grid-column: 5 / span 2;
+            grid-row: 8 / span 2;
+            background: #A52A2A;
+        }
+
+        .canvas.mode-768 .b65 {
+            grid-column: 7 / span 2;
+            grid-row: 8 / span 2;
+            background: #800000;
+        }
+
+        .canvas.mode-768 .b62 {
+            grid-column: 9 / span 4;
+            grid-row: 8 / span 1;
+            background: #BC8F8F;
+        }
+
+        .canvas.mode-768 .b63 {
+            grid-column: 9 / span 4;
+            grid-row: 9 / span 1;
+            background: #F4A460;
+        }
+
+        .canvas.mode-320 .b10,
+        .canvas.mode-320 .b12,
+        .canvas.mode-320 .b20,
+        .canvas.mode-320 .b21,
+        .canvas.mode-320 .b22,
+        .canvas.mode-320 .b30,
+        .canvas.mode-320 .b31,
+        .canvas.mode-320 .b32,
+        .canvas.mode-320 .b33,
+        .canvas.mode-320 .b34,
+        .canvas.mode-320 .b35,
+        .canvas.mode-320 .b36,
+        .canvas.mode-320 .b37,
+        .canvas.mode-320 .b38,
+        .canvas.mode-320 .b50,
+        .canvas.mode-320 .b51,
+        .canvas.mode-320 .b52,
+        .canvas.mode-320 .b60,
+        .canvas.mode-320 .b61,
+        .canvas.mode-320 .b62,
+        .canvas.mode-320 .b63,
+        .canvas.mode-320 .b64,
+        .canvas.mode-320 .b65 {
+            display: flex;
+        }
+
+        .canvas.mode-320 .b11,
+        .canvas.mode-320 .b39,
+        .canvas.mode-320 .b40 {
+            display: none;
+        }
+
+
+        .canvas.mode-320 .b10 {
+            grid-column: 1 / span 8;
+            grid-row: 1 / span 1;
+            background: #CD5C5C;
+        }
+
+        .canvas.mode-320 .b12 {
+            grid-column: 9 / span 4;
+            grid-row: 1 / span 1;
+            background: #8B0000;
+        }
+
+        .canvas.mode-320 .b20 {
+            grid-column: 1 / span 12;
+            grid-row: 2 / span 1;
+            background: #FFC0CB;
+        }
+
+        .canvas.mode-320 .b21 {
+            grid-column: 1 / span 12;
+            grid-row: 3 / span 1;
+            background: #FF69B4;
+        }
+
+        .canvas.mode-320 .b22 {
+            grid-column: 1 / span 12;
+            grid-row: 4 / span 2;
+            background: #C71585;
+        }
+
+        .canvas.mode-320 .b30 {
+            grid-column: 1 / span 4;
+            grid-row: 6 / span 1;
+            background: #ADFF2F;
+        }
+
+        .canvas.mode-320 .b31 {
+            grid-column: 5 / span 4;
+            grid-row: 6 / span 1;
+            background: #00FF00;
+        }
+
+        .canvas.mode-320 .b32 {
+            grid-column: 9 / span 4;
+            grid-row: 6 / span 1;
+            background: #32CD32;
+        }
+
+        .canvas.mode-320 .b33 {
+            grid-column: 1 / span 6;
+            grid-row: 7 / span 1;
+            background: #00FA9A;
+        }
+
+        .canvas.mode-320 .b35 {
+            grid-column: 7 / span 6;
+            grid-row: 7 / span 1;
+            background: #006400;
+        }
+
+        .canvas.mode-320 .b34 {
+            grid-column: 1 / span 6;
+            grid-row: 8 / span 1;
+            background: #2E8B57;
+        }
+
+        .canvas.mode-320 .b36 {
+            grid-column: 7 / span 6;
+            grid-row: 8 / span 1;
+            background: #9ACD32;
+        }
+
+        .canvas.mode-320 .b37 {
+            grid-column: 1 / span 6;
+            grid-row: 9 / span 1;
+            background: #808000;
+        }
+
+        .canvas.mode-320 .b38 {
+            grid-column: 7 / span 6;
+            grid-row: 9 / span 1;
+            background: #66CDAA;
+        }
+
+        .canvas.mode-320 .b50 {
+            grid-column: 1 / span 3;
+            grid-row: 10 / span 1;
+            background: #FFA07A;
+        }
+
+        .canvas.mode-320 .b51 {
+            grid-column: 4 / span 3;
+            grid-row: 10 / span 1;
+            background: #FF4500;
+        }
+
+        .canvas.mode-320 .b52 {
+            grid-column: 7 / span 6;
+            grid-row: 10 / span 1;
+            background: #FFA500;
+        }
+
+        .canvas.mode-320 .b60 {
+            grid-column: 1 / span 12;
+            grid-row: 11 / span 1;
+            background: #BC8F8F;
+        }
+
+        .canvas.mode-320 .b61 {
+            grid-column: 1 / span 12;
+            grid-row: 12 / span 1;
+            background: #F4A460;
+        }
+
+        .canvas.mode-320 .b62 {
+            grid-column: 1 / span 12;
+            grid-row: 13 / span 1;
+            background: #D2691E;
+        }
+
+        .canvas.mode-320 .b63 {
+            grid-column: 1 / span 12;
+            grid-row: 14 / span 1;
+            background: #8B4513;
+        }
+
+        .canvas.mode-320 .b64 {
+            grid-column: 1 / span 12;
+            grid-row: 15 / span 1;
+            background: #A52A2A;
+        }
+
+        .canvas.mode-320 .b65 {
+            grid-column: 1 / span 12;
+            grid-row: 16 / span 1;
+            background: #800000;
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            display: none;
+        }
+
+            .grid-overlay.active {
+                display: block;
+            }
+
+            .grid-overlay .v {
+                position: absolute;
+                top: 0;
+                width: 2px;
+                height: 100%;
+                background: #fff;
+                transform: translateX(-1px);
+            }
+
+            .grid-overlay .h {
+                position: absolute;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background: #fff;
+                transform: translateY(-1px);
+            }
+    </style>
+</head>
+<body>
+
+    <div class="controls">
+        <button id="btn320">320px</button>
+        <button id="btn768">768px</button>
+        <button id="btn1200" class="active">1200px</button>
+    </div>
+
+    <div class="canvas-wrap" id="canvasWrap">
+
+        <label class="grid-toggle">
+            Сетка:
+            <input type="checkbox" id="gridToggle">
+        </label>
+
+        <div class="canvas mode-1200" id="canvas">
+            <div class="block b10">#CD5C5C</div>
+            <div class="block b11">#DC143C</div>
+            <div class="block b12">#8B0000</div>
+            <div class="block b20">#FFC0CB</div>
+            <div class="block b21">#FF69B4</div>
+            <div class="block b22">#C71585</div>
+            <div class="block b30">#ADFF2F</div>
+            <div class="block b31">#00FF00</div>
+            <div class="block b32">#32CD32</div>
+            <div class="block b33">#00FA9A</div>
+            <div class="block b34">#2E8B57</div>
+            <div class="block b35">#006400</div>
+            <div class="block b36">#9ACD32</div>
+            <div class="block b37">#808000</div>
+            <div class="block b38">#66CDAA</div>
+            <div class="block b39">#556B2F</div>
+            <div class="block b40">#008080</div>
+            <div class="block b50">#FFA07A</div>
+            <div class="block b51">#FF4500</div>
+            <div class="block b52">#FFA500</div>
+            <div class="block b60">#BC8F8F</div>
+            <div class="block b61">#F4A460</div>
+            <div class="block b62">#BC8F8F</div>
+            <div class="block b63">#F4A460</div>
+            <div class="block b64">#A52A2A</div>
+            <div class="block b65">#800000</div>
+
+            <div class="grid-overlay" id="gridOverlay"></div>
+        </div>
+
+    </div>
+
+    <script>
+                const btns = {
+                    320:  document.getElementById('btn320'),
+                    768:  document.getElementById('btn768'),
+                    1200: document.getElementById('btn1200')
+                };
+                const canvas     = document.getElementById('canvas');
+                const canvasWrap = document.getElementById('canvasWrap');
+
+                const MODES = {
+                    320:  { cls: 'mode-320',  cols: 12, rows: 16, cw: 320 },
+                    768:  { cls: 'mode-768',  cols: 12, rows:  9, cw: 768 },
+                    1200: { cls: 'mode-1200', cols: 48, rows: 36, cw: 1200 }
+                };
+
+                function setMode(w) {
+                    Object.values(btns).forEach(b => b.classList.remove('active'));
+                    btns[w].classList.add('active');
+
+                    canvas.classList.remove('mode-320', 'mode-768', 'mode-1200');
+                    canvas.classList.add(MODES[w].cls);
+
+                    buildGridOverlay();
+                }
+
+                Object.entries(btns).forEach(([w, btn]) => {
+                    btn.addEventListener('click', () => setMode(+w));
+                });
+
+                const gridOverlay = document.getElementById('gridOverlay');
+                const gridToggle  = document.getElementById('gridToggle');
+
+                function buildGridOverlay() {
+                    const mode = canvas.className.match(/mode-(\d+)/)[1];
+                    const m = MODES[+mode];
+
+                    const cols = 12;
+                    const rows = m.rows === 36 ? 9 : m.rows;
+                    const colW = (m.cls === 'mode-1200') ? 100 :
+                                 (m.cls === 'mode-768')  ? 64  :
+                                                           320 / 12;
+                    const rowH = 100;
+
+                    gridOverlay.innerHTML = '';
+
+                    for (let i = 0; i <= cols; i++) {
+                        const d = document.createElement('div');
+                        d.className = 'v';
+                        d.style.left = (i * colW) + 'px';
+                        gridOverlay.appendChild(d);
+                    }
+                    for (let i = 0; i <= rows; i++) {
+                        const d = document.createElement('div');
+                        d.className = 'h';
+                        d.style.top = (i * rowH) + 'px';
+                        gridOverlay.appendChild(d);
+                    }
+                }
+
+                gridToggle.addEventListener('change', () => {
+                    gridOverlay.classList.toggle('active', gridToggle.checked);
+                });
+
+                buildGridOverlay();
+    </script>
+
+</body>
+</html>
